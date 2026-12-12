@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quality Profile | تقييم أداء المفتشين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1d5fd1;--blue2:#e6efff;--green:#1fa463;--green2:#e3f7ec;--orange:#f08a1c;--orange2:#fff1de;--purple:#7a4be0;--purple2:#efe8ff;--red:#e5484d;--red2:#ffe8e8;--ink:#14213d;--muted:#667290;--bg:#f2f6fd}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,system-ui,Tahoma,sans-serif;color:var(--ink);font-size:18px;line-height:1.7;background:linear-gradient(180deg,#e9f0fd 0%,#f4f7ff 320px,#f7f9ff 100%);background-attachment:fixed;min-height:100vh}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+header{background:linear-gradient(135deg,#1d5fd1,#7a4be0);color:#fff;padding:18px 18px 22px;box-shadow:0 6px 20px #1d5fd133}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:760px;margin:auto}
+h1{font-size:22px;margin:0;font-weight:900;letter-spacing:.2px}
+.switch{display:flex;background:#ffffff30;border-radius:30px;padding:4px}
+.switch button{border:0;background:transparent;color:#fff;font:inherit;font-weight:700;padding:10px 14px;border-radius:26px;cursor:pointer;min-height:44px}
+.switch button.on{background:#fff;color:var(--blue)}
+main{max-width:760px;margin:auto;padding:20px 16px 30px}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 24px #14213d14,0 1px 3px #14213d0d;border:1px solid #eef1f9;margin-bottom:20px}
+.card h3{margin:0 0 14px;font-size:20px;display:flex;align-items:center;gap:10px;font-weight:800}
+.i{width:1.2em;height:1.2em;vertical-align:-.25em;flex:none}
+.btn{border:0;border-radius:16px;padding:14px 24px;font:inherit;font-weight:800;cursor:pointer;background:var(--blue);color:#fff;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;box-shadow:0 4px 14px #1d5fd133}
+.btn.g{background:var(--green);box-shadow:0 4px 14px #1fa46340}
+.btn.l{background:var(--blue2);color:var(--blue);box-shadow:none}
+.btn.r{background:var(--red2);color:var(--red);box-shadow:none}
+.btn.big{width:100%;padding:20px 12px;font-size:21px;border-radius:20px}
+.btn.s{padding:10px 18px;font-size:16px;border-radius:12px;min-height:46px}
+.btn.ghost{background:transparent;color:var(--blue);font-weight:700;box-shadow:none;min-height:44px}
+.btns{display:flex;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.btns2{display:flex;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.btns2 .btn{flex:1;min-width:140px}
+.cards{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:620px){.cards{grid-template-columns:1fr 1fr}}
+.icard{background:#fff;border-radius:20px;box-shadow:0 6px 24px #14213d14,0 1px 3px #14213d0d;border:1px solid #eef1f9;overflow:hidden}
+.icard .main{display:flex;align-items:center;gap:16px;cursor:pointer;border:0;background:none;font:inherit;color:inherit;text-align:right;width:100%;padding:22px}
+.icard .cp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-top:1px solid #eef1f9;background:var(--blue2);color:var(--blue);font:inherit;font-weight:700;font-size:16px;padding:14px;cursor:pointer;min-height:48px}
+.icard .main:active{background:#f6f9ff}
+.icard .nm{font-size:20px;font-weight:800}
+.icard .sub{color:var(--muted);font-size:14px}
+.ring{position:relative;width:var(--s,84px);height:var(--s,84px);flex:none;filter:drop-shadow(0 4px 10px #1d5fd122)}
+.ring svg{display:block;width:100%;height:100%}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(var(--s,84px)*.28)}
+.sp{flex:1}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h2{font-size:26px;margin:0;font-weight:900}
+.hint{font-size:15px;color:var(--muted)}
+.hero{text-align:center;background:linear-gradient(135deg,#e6efff,#efe8ff)}
+.hero .nm{font-size:26px;font-weight:900}
+.hero .lbl{font-size:19px;font-weight:800;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ex{border-radius:18px;padding:18px 10px;text-align:center}
+.ex b{display:block;font-size:36px;font-weight:900}
+.ex span{font-size:17px;color:var(--muted);font-weight:700}
+.bl{background:var(--blue2)}.pu{background:var(--purple2)}
+ul.l{margin:0;padding:0;list-style:none}
+ul.l li{padding:10px 0;display:flex;gap:12px;align-items:flex-start;font-size:19px}
+ul.l li:before{content:"";flex:none;width:11px;height:11px;border-radius:50%;margin-top:12px;background:var(--c,var(--green))}
+.defect{padding:14px 0;border-bottom:1px solid #f1d6d6}
+.defect:last-child{border:0}
+.defect b{font-size:19px}
+.rowi{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid #eef1f9;font-size:19px}
+.rowi:last-child{border:0}
+.pill{display:inline-block;padding:4px 11px;border-radius:20px;font-size:13px;font-weight:700}
+.lchip{display:inline-block;background:var(--blue2);color:var(--blue);font-size:13px;font-weight:800;padding:2px 10px;border-radius:12px;vertical-align:2px;margin-inline-start:8px;white-space:nowrap}
+.pill.g{background:var(--green2);color:var(--green)}.pill.o{background:var(--orange2);color:var(--orange)}
+select,input,textarea{font:inherit;font-size:18px;border:2px solid #d3dcef;border-radius:14px;padding:14px 16px;background:#fff;color:var(--ink);width:100%}
+label{display:block;font-size:17px;font-weight:700;margin:18px 0 6px}
+.modal{position:fixed;inset:0;background:#14213d99;z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:14px}
+.modal.on{display:flex}
+.sheet{background:#fff;border-radius:24px;padding:24px;width:100%;max-width:620px;margin:auto}
+.sheet h2{font-size:23px;font-weight:900}
+.steps{display:flex;gap:6px;margin:16px 0 8px}
+.steps i{flex:1;height:8px;border-radius:5px;background:#e3e9f5}
+.steps i.on{background:linear-gradient(90deg,#1d5fd1,#7a4be0)}
+.defrow{background:var(--bg);border-radius:16px;padding:14px;margin-bottom:12px;display:grid;gap:8px}
+.ack{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.gstep{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-bottom:1px solid #eef1f9}
+.gstep:last-child{border:0}
+.gnum{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff;box-shadow:0 4px 10px #14213d22}
+.gstep b{font-size:19px;display:flex;align-items:center;gap:8px}
+.empty{text-align:center;padding:18px 8px;color:var(--muted)}
+.empty .eic{width:64px;height:64px;border-radius:50%;background:var(--blue2);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.empty b{color:var(--ink);font-size:19px;display:block;margin-bottom:2px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;z-index:99;display:none;font-size:17px}
+.saved{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:9px 20px;border-radius:30px;z-index:98;display:none;font-size:16px;font-weight:800;box-shadow:0 6px 16px #1fa46355;align-items:center;gap:8px}
+.saved.on{display:flex}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:6px 10px 30px}
+.intro{background:linear-gradient(135deg,#1d5fd1,#7a4be0);color:#fff;border-radius:20px;padding:20px 22px;margin-bottom:18px;box-shadow:0 8px 24px #1d5fd133}
+.intro b{font-size:20px;display:block;margin-bottom:6px}
+.intro .in2{opacity:.93;font-size:16px;line-height:1.8}
+.nextbar{position:sticky;bottom:12px;z-index:20;background:#14213d;color:#fff;border-radius:18px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 26px #14213d55;margin-top:20px}
+.nextbar .nb-t{font-weight:800;font-size:17px}
+.nextbar .nb-s{font-size:14px;opacity:.82}
+.nextbar .nbr{flex:none}
+.tl{display:grid}
+.tlitem{display:flex;align-items:center;gap:14px;padding:16px 0;border:0;border-bottom:1px solid #eef1f9;background:none;font:inherit;color:inherit;text-align:right;width:100%;cursor:pointer}
+.tlitem:last-child{border:0}
+.tlitem:active{background:#f6f9ff}
+.tlrail{position:relative;flex:none;width:26px;align-self:stretch}
+.tlrail:before{content:"";position:absolute;top:-6px;bottom:-6px;right:12px;width:3px;background:#e3e9f5}
+.tlitem:first-child .tlrail:before{top:26px}
+.tlitem:last-child .tlrail:before{bottom:auto;height:26px}
+.tlitem .dot{position:absolute;top:20px;right:3px;width:21px;height:21px;border-radius:50%;background:#fff;border:5px solid var(--c,#1d5fd1)}
+.tlscore{flex:none;min-width:78px;font-size:36px;font-weight:900;line-height:1}
+.tlscore small{font-size:19px}
+.tlsub{display:block}
+.delta{font-size:14px;font-weight:800}
+.delta.up{color:var(--green)}
+.delta.dn{color:var(--red)}
+.defect.tap{cursor:pointer}
+.wstep-label{font-size:15px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.lgroup{background:#fff;border-radius:20px;box-shadow:0 6px 24px #14213d14,0 1px 3px #14213d0d;border:1px solid #eef1f9;overflow:hidden}
+.lghead{display:flex;align-items:center;gap:10px;width:100%;border:0;background:linear-gradient(135deg,#e6efff,#efe8ff);font:inherit;color:inherit;padding:14px 20px;cursor:pointer;text-align:right;min-height:60px}
+.lgt{font-size:21px;font-weight:900;color:var(--blue);white-space:nowrap}
+.lghead .hint{font-size:13px;line-height:1.4}
+.lgbody{border-top:1px solid #eef1f9}
+.lgbody .main{display:flex;align-items:center;gap:16px;cursor:pointer;border:0;border-bottom:1px solid #f2f5fb;background:none;font:inherit;color:inherit;text-align:right;width:100%;padding:18px 22px}
+.lgbody .main:last-child{border-bottom:0}
+.lgbody .main:active{background:#f6f9ff}
+.lgbody .nm{font-size:20px;font-weight:800}.lgbody .sub{color:var(--muted);font-size:14px}
+.chev{display:inline-flex;transition:transform .2s ease}
+.chev.up{transform:rotate(180deg)}
+@media (prefers-reduced-motion: no-preference){
+.btn{transition:transform .14s ease,box-shadow .14s ease}
+.btn:active{transform:scale(.96)}
+.switch button{transition:background .2s ease,color .2s ease}
+#app.enter{animation:fadeUp .28s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.icard{animation:fadeUp .32s cubic-bezier(.2,.7,.3,1) both}
+.tlitem{animation:fadeUp .3s cubic-bezier(.2,.7,.3,1) both}
+.modal.on .sheet{animation:sheetIn .26s cubic-bezier(.2,.7,.3,1) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.wstep{animation:stepIn .24s cubic-bezier(.2,.7,.3,1) both}
+@keyframes stepIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.steps i{transition:background .3s ease}
+.pill.pop{animation:ackPop .35s cubic-bezier(.2,.7,.3,1)}
+@keyframes ackPop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.saved.on{animation:savedPop .3s cubic-bezier(.2,.7,.3,1)}
+@keyframes savedPop{0%{transform:translateX(-50%) scale(.6);opacity:0}70%{transform:translateX(-50%) scale(1.06)}100%{transform:translateX(-50%) scale(1);opacity:1}}
+.chartline{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .35s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chartdot{opacity:0;animation:dotIn .3s ease forwards}
+@keyframes dotIn{to{opacity:1}}
+}
+.mchip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#fff3e6;color:#b55f0c;padding:8px 14px;border-radius:20px;font-weight:700;font-size:14px;cursor:pointer}.pill.b{background:#e6efff;color:#1d5fd1}.rtabs{display:flex;gap:6px;margin-bottom:12px;background:#e8eefb;border-radius:14px;padding:4px}.rtabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:700;padding:11px 4px;border-radius:11px;color:var(--blue);min-height:44px}.rtabs button.on{background:#fff;box-shadow:0 2px 8px #1d5fd130}
+.rsel{display:grid;gap:8px;margin-bottom:12px}.rdoc{padding:20px}.rhd{display:flex;justify-content:space-between;gap:8px;border-bottom:3px solid var(--blue);padding-bottom:10px;margin-bottom:12px}.rt{font-size:20px;font-weight:900;color:var(--blue)}.rwho{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;font-size:18px}.rscore{display:flex;align-items:center;gap:16px;margin:10px 0 14px}
+.rt2{width:100%;table-layout:auto;border-collapse:collapse;margin:8px 0 12px;font-size:14px}.rt2 th{background:#eef3ff;color:var(--blue);text-align:right;padding:8px}.rt2 td{padding:8px;border-bottom:1px solid #e3e9f6}.rt2 tr.rw td{background:#fff3e6}.rdoc h4{margin:14px 0 4px;color:var(--purple)}.rdoc ul{margin:4px 0;padding-right:20px}.rnote{background:#fff3e6;border-radius:12px;padding:12px;margin-top:8px}
+@media print{header,footer,.noprint,#iabwrap,.toast,.saved{display:none!important}body{background:#fff!important}main{padding:0!important}.rdoc{box-shadow:none!important;border:0!important;padding:0!important}.ringc{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <h1>Quality Profile</h1>
+  <div class="switch" id="sw"><button data-r="trainer">Trainer</button><button data-r="inspector">Inspector</button><button data-r="reports">تقارير</button></div>
+</div></header>
+<div id="iabwrap" style="max-width:760px;margin:auto"></div>
+<main id="app"></main>
+<div class="saved" id="saved"></div>
+<footer>نسخة تجريبية: البيانات محفوظة في المتصفح فقط · <a href="#" id="reset">إعادة ضبط</a></footer>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const IC={
+star:'<polygon points="12 2 15.1 8.6 22 9.3 16.9 14 18.2 21 12 17.6 5.8 21 7.1 14 2 9.3 8.9 8.6 12 2"/>',
+cap:'<path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/>',
+trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+factory:'<path d="M2 21V10l6 4V10l6 4V6h4v15H2z"/><path d="M6 17h2M11 17h2M16 17h0"/>',
+clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+chart:'<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>',
+bars:'<path d="M5 21V12M12 21V5M19 21V9"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2c2 .7 3.5 2.6 3.5 5.8"/>',
+edit:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+alert:'<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h0"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+back:'<path d="M9 5l7 7-7 7"/>',
+up:'<path d="M6 15l6-6 6 6"/>',
+down:'<path d="M6 9l6 6 6-6"/>',
+people:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+bug:'<rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M8 11H4M16 11h4M8 16H4M16 16h4M9 4l1.5 2M15 4l-1.5 2"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+hourglass:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>'
+};
+const ic=(n,c)=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="${c||'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const KEY='qp-demo-v2';
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const mlabel=m=>{const[y,mo]=m.split('-');return MN[+mo-1]+' '+y};
+const mshort=m=>MN[+m.split('-')[1]-1];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+function seed(){
+ const E=(month,overall,theory,practical,s,i,missed,plan,ack)=>({month,overall,theory,practical,strengths:s,improvements:i,missed,plan,ack});
+ return {nextId:4,inspectors:[
+ {id:1,name:'Ahmed Mohamed',empId:'1025',line:'L1',evals:[
+  E('2026-09',72,75,68,['الالتزام بمواعيد الوردية'],['اكتشاف Wire Damage','الانتباه للتفاصيل'],[{name:'Wire Damage',date:'2026-09-08',line:'L1',notes:'عيب في عزل السلك قبل الكونكتور'},{name:'Wrong Terminal',date:'2026-09-19',line:'L1',notes:'Terminal غير مطابق للـ Drawing'},{name:'Insulation Damage',date:'2026-09-25',line:'L2',notes:''}],['مراجعة معايير Wire Damage'],'2026-10-02T09:15:00.000Z'),
+  E('2026-10',81,82,80,['اكتشاف عيوب Terminal','الالتزام بتعليمات الشغل'],['العيوب البسيطة'],[{name:'Wire Damage',date:'2026-10-11',line:'L1',notes:''},{name:'Wrong Terminal',date:'2026-10-21',line:'L1',notes:'تم اكتشافه في الـ Final Inspection'}],['مراجعة معايير Wire Damage','التدريب على العيوب البسيطة'],'2026-11-01T08:40:00.000Z'),
+  E('2026-11',88,90,85,['اكتشاف جيد لعيوب Terminal','التزام قوي بتعليمات الشغل','تعاون ممتاز مع فريق اللاين'],['اكتشاف Wire Damage','تحديد العيوب البسيطة','الانتباه للتفاصيل في Harness المعقد'],[{name:'Wire Damage',date:'2026-11-06',line:'L1',notes:'عيبان فاتا في نفس الدفعة'},{name:'Wrong Terminal',date:'2026-11-17',line:'L1',notes:''}],['مراجعة معايير Wire Damage','التدريب على تحديد العيوب البسيطة','التركيز على دقة الفحص البصري'],'2026-12-01T10:05:00.000Z')]},
+ {id:2,name:'Mona Hassan',empId:'1031',line:'L2',evals:[
+  E('2026-09',85,88,82,['دقة عالية في القياسات'],['سرعة الفحص'],[{name:'Terminal Defect',date:'2026-09-14',line:'L2',notes:''}],['تدريب على الفحص السريع'],'2026-10-03T11:00:00.000Z'),
+  E('2026-10',79,80,78,['التواصل مع الفريق'],['دقة فحص الـ Connector','التركيز آخر الوردية'],[{name:'Connector Crack',date:'2026-10-05',line:'L2',notes:''},{name:'Insulation Damage',date:'2026-10-20',line:'L2',notes:'عيب فات في Batch كامل'}],['مراجعة معايير Connector','فترات راحة قصيرة منتظمة'],'2026-11-02T09:30:00.000Z'),
+  E('2026-11',91,93,89,['استعادة المستوى بسرعة','اكتشاف مبكر للعيوب','مساعدة المفتشين الجدد'],['توثيق العيوب'],[{name:'Terminal Defect',date:'2026-11-12',line:'L2',notes:''}],['تحسين توثيق العيوب في الـ Report'],null)]},
+ {id:3,name:'Omar Khaled',empId:'1044',line:'L3',evals:[
+  E('2026-09',64,60,68,['حماس للتعلم'],['المعرفة النظرية','قراءة Drawing'],[{name:'Wrong Terminal',date:'2026-09-03',line:'L3',notes:''},{name:'Wire Damage',date:'2026-09-10',line:'L3',notes:''},{name:'Missing Clip',date:'2026-09-22',line:'L3',notes:'Clip ناقص في Harness'}],['كورس Drawing Reading','مراجعة نظرية أسبوعية'],'2026-10-04T12:20:00.000Z'),
+  E('2026-10',70,68,72,['تحسن ملحوظ في العملي'],['المعرفة النظرية'],[{name:'Missing Clip',date:'2026-10-09',line:'L3',notes:''},{name:'Wrong Terminal',date:'2026-10-26',line:'L3',notes:''}],['اختبار نظري أسبوعي'],'2026-11-03T08:10:00.000Z'),
+  E('2026-11',77,76,78,['التزام بخطة التطوير','تحسن في قراءة Drawing'],['العيوب البسيطة','سرعة الفحص'],[{name:'Missing Clip',date:'2026-11-15',line:'L3',notes:''}],['تدريب على Clip Placement','مراجعة معايير العيوب البسيطة'],null)]}
+ ]};
+}
+
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||seed();
+const PERSONAL_ID=(location.pathname.match(/^\/i\/([^\/]+)/)||[])[1]||null;
+let PERSONAL=!!PERSONAL_ID;
+let ui={role:'trainer',insId:null,month:null,viewIns:1,guide:null,openLines:{}};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const ins=id=>S.inspectors.find(i=>i.id==id);
+const sorted=i=>[...i.evals].sort((a,b)=>a.month.localeCompare(b.month));
+const last=i=>sorted(i).slice(-1)[0];
+const fmt=t=>{const d=new Date(t);return d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear()+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false})};
+const fdate=s=>{const[y,m,dd]=String(s).split('-');return (+dd)+' '+MN[+m-1]+' '+y};
+const lineChip=l=>'<span class="lchip">خط <span class="en">'+esc(l)+'</span></span>';
+const col=v=>v>=85?'#1fa463':v>=70?'#1d5fd1':'#f08a1c';
+const grade=v=>v>=90?'ممتاز':v>=80?'جيد جدًا':v>=70?'جيد':'يحتاج تحسين';
+const deltaLine=(d,vs)=>d==null?'<span class="hint">أول تقييم</span>':d>0?`<span class="delta up">↑ +${d} نقطة عن ${vs}</span>`:d<0?`<span class="delta dn">↓ ${d} نقطة عن ${vs}</span>`:`<span class="delta" style="color:var(--muted)">نفس مستوى ${vs}</span>`;
+
+/* lines + defects */
+const lineNum=l=>{const m=String(l).match(/\d+/);return m?+m[0]:999};
+const linesAll=()=>[...new Set(S.inspectors.map(i=>i.line).concat((S.defects||[]).flatMap(d=>[d.discoveredLine,d.originLine])))].filter(Boolean).sort((a,b)=>lineNum(a)-lineNum(b)||String(a).localeCompare(String(b)));
+const earlierLines=l=>linesAll().filter(x=>lineNum(x)<lineNum(l));
+const prevLine=l=>{const c=earlierLines(l);return c[c.length-1]||null};
+const inspAt=line=>S.inspectors.find(i=>i.line==line)||null;
+const missedOf=(id,month)=>(S.defects||[]).filter(d=>d.inspectorId==id&&(!month||String(d.date).startsWith(month))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+function migrate(){if(S.defects)return;S.defects=[];S.nextDefectId=1;
+ const ls=[...new Set(S.inspectors.map(i=>i.line))].sort((a,b)=>lineNum(a)-lineNum(b));
+ S.inspectors.forEach(i=>i.evals.forEach(e=>(e.missed||[]).forEach(m=>{
+  const o=m.line||i.line;const after=ls.filter(x=>lineNum(x)>lineNum(o));
+  S.defects.push({id:S.nextDefectId++,name:m.name,date:m.date,discoveredLine:after[0]||o,originLine:o,unit:'',notes:m.notes||'',inspectorId:i.id,ack:null});
+ })));
+ S.inspectors.forEach(i=>i.evals.forEach(e=>delete e.missed));
+ save()}
+migrate();
+
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2400)}
+function savedOK(){const s=$('#saved');s.innerHTML=ic('check','#fff')+' تم الحفظ · '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});s.classList.add('on');clearTimeout(s._h);s._h=setTimeout(()=>s.classList.remove('on'),2600)}
+function inAppBrowser(){return /WhatsApp|FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|; wv\)/i.test(navigator.userAgent||'')}
+function iabBanner(){if(!inAppBrowser()||sessionStorage.getItem('iab-ok'))return;
+ $('#iabwrap').innerHTML=`<div style="padding:14px 16px 0"><div class="card" style="background:var(--orange2);margin-bottom:0;display:flex;gap:12px;align-items:flex-start"><div style="flex:none;margin-top:4px">${ic('alert','#f08a1c')}</div><div class="sp"><b style="font-size:19px">انت فاتح اللينك من جوه تطبيق</b><div class="hint" style="margin-top:4px">بياناتك بتتحفظ في المتصفح اللي فاتح منه دلوقتي. عشان شغلك يفضل محفوظ في مكان واحد، افتح اللينك في كروم: من قائمة النقط ⋮ اختار «فتح في المتصفح» / Open in Chrome.</div></div><button class="btn s" style="flex:none" onclick="sessionStorage.setItem('iab-ok','1');$('#iabwrap').innerHTML=''">تمام</button></div></div>`}
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animateRings(){if(RM())return;
+ document.querySelectorAll('.ringc').forEach(c=>{const v=+c.dataset.v,cc=2*Math.PI*46,b=c.closest('.ring').querySelector('b'),t0=performance.now();
+ c.setAttribute('stroke-dasharray',`0 ${cc}`);
+ (function f(t){const p=Math.max(0,Math.min(1,(t-t0)/350)),e=1-Math.pow(1-p,3);
+  c.setAttribute('stroke-dasharray',`${cc*v/100*e} ${cc}`);b.textContent=Math.round(v*e)+'%';
+  if(p<1)requestAnimationFrame(f)})(t0)})}
+function ring(v,s){const r=46,c=2*Math.PI*r;return `<div class="ring" style="--s:${s}px"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="${r}" fill="none" stroke="#e6efff" stroke-width="12"/><circle class="ringc" data-v="${v}" cx="55" cy="55" r="${r}" fill="none" stroke="${col(v)}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 55 55)"/></svg><b data-v="${v}">${v}%</b></div>`}
+function chart(ev){const pts=ev.slice(-6);if(!pts.length)return '<div class="hint" style="padding:12px 0">الشارت هيظهر بعد أول تقييم شهري</div>';
+ const w=320,h=120,p=16,n=pts.length;
+ const xs=k=>n==1?w/2:p+(w-2*p)*k/(n-1);
+ const ys=v=>h-p+6-(h-2*p)*(v/100);
+ const d=pts.map((e,k)=>`${k?'L':'M'}${xs(k).toFixed(1)},${ys(e.overall).toFixed(1)}`).join(' ');
+ return `<svg viewBox="0 0 ${w} ${h+22}" style="width:100%;display:block" role="img" aria-label="تطور الأداء">
+  <path d="${d}L${xs(n-1).toFixed(1)},${h-2}L${xs(0).toFixed(1)},${h-2}Z" fill="#1d5fd1" opacity=".08"/>
+  <path class="chartline" pathLength="1" d="${d}" fill="none" stroke="#1d5fd1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  ${pts.map((e,k)=>`<circle class="chartdot" style="animation-delay:${.25+k*.09}s" cx="${xs(k).toFixed(1)}" cy="${ys(e.overall).toFixed(1)}" r="4.5" fill="#fff" stroke="${col(e.overall)}" stroke-width="3"/>`).join('')}
+  ${pts.map((e,k)=>`<text x="${xs(k).toFixed(1)}" y="${(ys(e.overall)-10).toFixed(1)}" font-size="11" font-weight="800" fill="#14213d" text-anchor="middle">${e.overall}</text>`).join('')}
+  ${pts.map((e,k)=>`<text x="${xs(k).toFixed(1)}" y="${h+16}" font-size="11" fill="#667290" text-anchor="middle">${mshort(e.month)}</text>`).join('')}
+ </svg>`}
+
+/* guide */
+const GC=['#1d5fd1','#1fa463','#f08a1c','#7a4be0','#e5484d','#1d5fd1','#1fa463'];
+const GSTEPS={
+ trainer:[
+  ['users','أضف المفتشين','الاسم والرقم الوظيفي واللاين، من زر «إضافة مفتش».'],
+  ['link','ابعت اللينك لكل مفتش','انسخ لينك كل مفتش من كارتة وابعتهوله في أي رسالة.'],
+  ['bug','سجّل كل عيب أول ما يحصل','من زر «سجّل عيب»: الاسم، التاريخ، خط الاكتشاف، والـ Unit لو موجود.'],
+  ['factory','الإسناد بيتم تلقائيًا','النظام يحسب العيب «عيب فايت» على مفتش خط الأصل، وتقدر ترجّعه لخط أقدم.'],
+  ['check','تابع الإقرارات','كل عيب ليه إقرار لوحده، وحالته ظاهرة على كارت المفتش وفي صفحته.'],
+  ['edit','التقييم الشهري','آخر الشهر اعمل «تقييم جديد»: الدرجات، القوة والتحسين، العيوب بتتسحب جاهزة، وخطة التطوير.'],
+  ['chart','احفظ وتابع السجل','التقييم بيظهر في السجل وعلى كارت المفتش، والمفتش يشوفه ويأكد الاطلاع.']],
+ inspector:[
+  ['link','افتح اللينك بتاعك','اللينك اللي المدرب بعتهولك بيفتح صفحتك على طول، من غير تسجيل دخول.'],
+  ['people','شوف بياناتك','تقييمك الشهري ودرجاتك ونقاط قوتك ونقاط تحسينك وخطتك.'],
+  ['bug','راجع قسم «عيوب فاتتني»','كل عيب اتسجل عليك باسمه وخط اكتشافه وتاريخه.'],
+  ['check','اضغط «أؤكد»','أكد كل عيب لوحده، وأكد اطلاعك على التقييم الشهري.']]};
+function guideView(g){
+ const steps=GSTEPS[g]||GSTEPS.trainer;
+ return `<div class="row" style="margin-bottom:18px"><button class="btn l s" onclick="closeGuide()">${ic('back')}رجوع</button></div>
+ <div class="card"><h3>${ic('cap','#1d5fd1')} إزاي تستخدم التطبيق${g=='inspector'?' — للمفتش':''}</h3>
+ ${steps.map((s,k)=>`<div class="gstep"><div class="gnum" style="background:${GC[k%GC.length]}">${k+1}</div><div class="sp"><b>${ic(s[0],GC[k%GC.length])} ${s[1]}</b><div class="hint">${s[2]}</div></div></div>`).join('')}</div>`;
+}
+function openGuide(g){ui.guide=g;render();scrollTo(0,0)}
+function closeGuide(){ui.guide=null;render()}
+
+/* inspector profile */
+function missedCard(i){
+ const ds=missedOf(i.id);
+ return `<div class="card" id="mcard"><h3>${ic('bug','#f08a1c')} عيوب فاتتني</h3>
+  ${ds.length?ds.map(d=>`<div class="defect"><b class="en">${esc(d.name)}</b>
+   <div class="hint">${fdate(d.date)} · اتكشف في <span class="en">${esc(d.discoveredLine)}</span> · أصله <span class="en">${esc(d.originLine)}</span>${d.unit?' · Unit <span class="en">'+esc(d.unit)+'</span>':''}${d.notes?' · '+esc(d.notes):''}</div>
+   <div class="row" style="margin-top:8px;gap:8px">${d.by=='inspector'?'<span class="pill b">سجّلته أنا</span>':d.ack?`<span class="pill g${d._ja?' pop':''}">تم التأكيد · <span class="en">${fmt(d.ack)}</span></span>`:`<button class="btn g s" onclick="ackDef(${d.id})">${ic('check')}أؤكد</button>`}<span class="sp"></span>${d.by=='inspector'?`<button class="btn ghost s" onclick="delSelfDef(${d.id})">حذف</button>`:''}</div></div>`).join(''):`<div class="empty"><div class="eic" style="background:var(--green2)">${ic('check','#1fa463')}</div><b>مفيش عيوب فاتتك</b>شغل نضيف، كمّل كده</div>`}</div>`;
+}
+function profile(i,month){
+ const ev=sorted(i);const e=ev.find(x=>x.month==month)||ev[ev.length-1];
+ if(!e)return `<div class="card"><div class="empty"><div class="eic">${ic('clip','#1d5fd1')}</div><b>لسه مفيش تقييمات</b>أول تقييم هيظهر هنا</div></div>`;
+ const li=a=>a.map(s=>`<li>${esc(s)}</li>`).join('')||'<li class="hint">لا يوجد</li>';
+ return `
+ <div class="card hero"><div class="nm"><span class="en">${esc(i.name)}</span></div>
+  <div class="hint">رقم وظيفي <span class="en">${esc(i.empId)}</span> · خط <span class="en">${esc(i.line)}</span></div>
+  <div style="margin:18px auto 4px;display:flex;justify-content:center">${ring(e.overall,180)}</div>
+  <div class="lbl" style="color:${col(e.overall)}">${grade(e.overall)}</div>
+  <div style="margin-top:2px">${deltaLine((()=>{const ix=ev.indexOf(e);return ix>0?e.overall-ev[ix-1].overall:null})(),(()=>{const ix=ev.indexOf(e);return ix>0?mshort(ev[ix-1].month):null})())}</div>
+  <div class="mchip" onclick="document.getElementById('mcard').scrollIntoView({behavior:'smooth'})">${ic('bug','#f08a1c')} عيوب فاتتني ${mlabel(new Date().toISOString().slice(0,7))}: <b>${missedOf(i.id,new Date().toISOString().slice(0,7)).length}</b></div>
+  ${PERSONAL?`<div class="hint" style="margin-top:6px">${mlabel(e.month)}</div>`:`<div style="max-width:240px;margin:12px auto 0"><select id="mSel">${ev.map(x=>`<option value="${x.month}" ${x.month==e.month?'selected':''}>${mlabel(x.month)}</option>`).join('')}</select></div>`}
+ </div>
+ <div class="card"><h3>${ic('chart','#1d5fd1')} تطور الأداء</h3>${chart(ev)}</div>
+ <div class="card"><h3>${ic('cap','#1d5fd1')} الامتحانات</h3><div class="two">
+  <div class="ex bl"><span>نظري</span><b style="color:${col(e.theory)}">${e.theory}%</b></div>
+  <div class="ex pu"><span>عملي</span><b style="color:${col(e.practical)}">${e.practical}%</b></div></div></div>
+ <div class="card"><h3>${ic('trophy','#1fa463')} نقاط القوة</h3><ul class="l" style="--c:var(--green)">${li(e.strengths)}</ul></div>
+ <div class="card"><h3>${ic('target','#f08a1c')} نقاط التحسين</h3><ul class="l" style="--c:var(--orange)">${li(e.improvements)}</ul></div>
+ ${missedCard(i)}
+ <div class="card"><h3>${ic('clip','#7a4be0')} خطة التطوير</h3><ul class="l" style="--c:var(--purple)">${li(e.plan)}</ul></div>
+ <div class="card" style="background:var(--green2)"><div class="ack"><div class="sp"><h3 style="margin:0">${ic('check','#1fa463')} تأكيد الاطلاع</h3><div class="hint">أؤكد أنني اطلعت على تقييمي</div></div>
+  ${e.ack?`<span class="pill g${e._ja?' pop':''}">تم التأكيد · <span class="en">${fmt(e.ack)}</span></span>`:`<button class="btn g" id="ackBtn" data-m="${e.month}">${ic('check')}أؤكد</button>`}</div></div>`;
+}
+
+/* trainer */
+function ackPill(e){return e&&e.ack?`<span class="pill g">تم الاطلاع · <span class="en">${fmt(e.ack)}</span></span>`:`<span class="pill o">لسه مأكدش</span>`}
+function missedLine(i){const mc=missedOf(i.id);if(!mc.length)return '';
+ return `<div class="sub" style="margin-top:4px">عيوب فاتته: ${mc.length}</div>`}
+function nextBar(now,nxt){return `<div class="nextbar"><span class="nbr">${ic('up','#1fa463')}</span><span class="sp"><span class="nb-t tlsub">${now}</span><span class="nb-s tlsub">${nxt}</span></span></div>`}
+function personBtn(i,plain){const e=last(i);const mc=missedOf(i.id).length;
+ return `<button class="main" onclick="openIns(${i.id})"><div class="sp"><div class="nm"><span class="en">${esc(i.name)}</span>${plain?'':lineChip(i.line)}</div><div class="sub">${e?mlabel(e.month):'لسه مفيش تقييم'}${mc?' · عيوب فاتته: '+mc:''}</div>${e?`<div style="margin-top:6px">${ackPill(e)}</div>`:''}</div>${e?ring(e.overall,104):ring(0,104)}</button>`}
+function lineGroups(){const ls=[...new Set(S.inspectors.map(i=>i.line))].sort((a,b)=>lineNum(a)-lineNum(b)||String(a).localeCompare(String(b)));
+ return ls.map(l=>({line:l,people:S.inspectors.filter(i=>i.line==l)}))}
+function lineGroupCard(g,k){const open=!!ui.openLines[g.line];
+ const evd=g.people.map(p=>last(p)).filter(Boolean);
+ const avg=evd.length?Math.round(evd.reduce((a,e)=>a+e.overall,0)/evd.length):0;
+ return `<div class="lgroup" style="animation-delay:${k*70}ms">
+ <button class="lghead" onclick="toggleLine('${esc(g.line)}')"><span class="lgt">خط <span class="en">${esc(g.line)}</span></span><span class="hint">${g.people.length} مفتشين<br>متوسط الخط</span><span class="sp"></span>${ring(avg,64)}<span class="chev ${open?'up':''}">${ic('down','#9aa6c4')}</span></button>
+ ${open?'<div class="lgbody">'+g.people.map(p=>personBtn(p,true)).join('')+'</div>':''}
+ </div>`}
+function toggleLine(l){ui.openLines[l]=!ui.openLines[l];render()}
+function trainerView(){
+ const i=ins(ui.insId);if(i)return trainerIns(i);
+ const n=S.inspectors.length;
+ const pendE=S.inspectors.filter(x=>{const e=last(x);return e&&!e.ack}).length;
+ const pendD=(S.defects||[]).filter(d=>d.inspectorId&&!d.ack).length;
+ const now=!n?'ابدأ بإضافة أول مفتش':(pendE||pendD)?`مستنية تأكيد: ${[pendE?pendE+' تقييم':'',pendD?pendD+' عيب':''].filter(Boolean).join(' و ')}`:'كل الإقرارات تمام';
+ const nxt=!n?'بعدها ابعت لكل مفتش اللينك بتاعه':'الخطوة الجاية: تقييم الشهر الجديد آخر الشهر';
+ return `<div class="intro"><b>التطبيق بيقودك خطوة بخطوة</b>
+  <div class="in2">سجّل كل عيب أول ما يحصل، والنظام يحسبه على المفتش الصح تلقائيًا.<br>آخر الشهر اعمل التقييم، والمفتش يأكد اطلاعه بضغطة واحدة من لينكه.</div></div>
+ <div class="btns"><button class="btn g big" onclick="defForm(null)">${ic('bug')}سجّل عيب</button></div>
+ <div class="btns2"><button class="btn" onclick="newEval()">${ic('edit')}تقييم جديد</button><button class="btn l" onclick="addIns()">${ic('plus')}إضافة مفتش</button></div>
+ <div class="cards">${lineGroups().map((g,k)=>g.people.length==1?`<div class="icard" style="animation-delay:${k*70}ms">${personBtn(g.people[0],false)}</div>`:lineGroupCard(g,k)).join('')}</div>
+ ${nextBar(now,nxt)}
+ <div style="text-align:center;margin-top:14px"><button class="btn ghost" onclick="openGuide('trainer')">إزاي تستخدم التطبيق؟</button></div>`;
+}
+function defectsCard(i){
+ const ds=missedOf(i.id);
+ return `<div class="card"><h3>${ic('bug','#f08a1c')} العيوب اللي فاتته (${ds.length})</h3>
+  ${ds.length?ds.map(d=>`<div class="defect tap" onclick="defForm(${d.id})"><div class="row"><b class="en sp">${esc(d.name)}</b>${ic('edit','#9aa6c4')}</div>
+   <div class="hint">${fdate(d.date)} · اتكشف في <span class="en">${esc(d.discoveredLine)}</span> · أصله <span class="en">${esc(d.originLine)}</span>${d.unit?' · Unit <span class="en">'+esc(d.unit)+'</span>':''}${d.notes?' · '+esc(d.notes):''}</div>
+   <div style="margin-top:6px">${d.ack?`<span class="pill g">أكّد المفتش · <span class="en">${fmt(d.ack)}</span></span>`:'<span class="pill o">لسه مأكدش</span>'}</div></div>`).join(''):`<div class="empty"><div class="eic" style="background:var(--green2)">${ic('check','#1fa463')}</div><b>مفيش عيوب عليه</b></div>`}</div>`;
+}
+function trainerIns(i){
+ const ev=[...sorted(i)].reverse();const e=ev[0];const dlt=ev[1]?e.overall-ev[1].overall:null;const prevM=ev[1]?mshort(ev[1].month):null;
+ const unackD=missedOf(i.id).filter(x=>!x.ack).length;
+ return `<div class="row" style="margin-bottom:14px"><button class="btn ghost s" onclick="ui.insId=null;render()">${ic('back')}كل المفتشين</button></div>
+ <div class="card hero"><div class="nm"><span class="en">${esc(i.name)}</span></div>
+  <div class="hint">رقم وظيفي <span class="en">${esc(i.empId)}</span> · خط <span class="en">${esc(i.line)}</span></div>
+  ${e?`<div style="margin:16px auto 4px;display:flex;justify-content:center">${ring(e.overall,160)}</div>
+  <div class="lbl" style="color:${col(e.overall)}">${grade(e.overall)} · ${mlabel(e.month)}</div>
+  <div style="margin-top:2px">${deltaLine(dlt,prevM)}</div>`:`<div class="empty" style="margin-top:12px"><b>لسه مفيش تقييمات</b>ابدأ أول تقييم من الزر اللي تحت</div>`}
+ </div>
+ <div class="btns"><button class="btn big" onclick="editEval(${i.id},'')">${ic('plus')}تقييم جديد</button></div>
+ <div class="card"><h3>${ic('chart','#1d5fd1')} تطور الأداء</h3>${chart(sorted(i))}</div>
+ <div class="card"><h3>${ic('clip','#7a4be0')} سجل الأشهر</h3>${ev.length?'<div class="tl">'+ev.map((x,k)=>{const pv=ev[k+1];const dd=pv?x.overall-pv.overall:null;const mc=missedOf(i.id,x.month).length;return `<button class="tlitem" style="animation-delay:${k*60}ms" onclick="editEval(${i.id},'${x.month}')"><span class="tlrail"><span class="dot" style="--c:${col(x.overall)}"></span></span><span class="tlscore" style="color:${col(x.overall)}">${x.overall}<small>%</small></span><span class="sp"><b class="tlsub">${mlabel(x.month)}</b><span class="tlsub">${deltaLine(dd,pv?mshort(pv.month):null)}</span><span class="hint tlsub" style="font-size:13px">${mc?'عيوب فاتته: '+mc+' · ':''}${x.ack?'تم الاطلاع':'لسه مأكدش'}</span></span>${ic('back','#9aa6c4')}</button>`}).join('')+'</div>':''}</div>
+ ${defectsCard(i)}
+ <div style="text-align:center"><button class="btn ghost" onclick="copyLink(${i.id})">${ic('link')}نسخ لينك المفتش</button></div>
+ ${nextBar(unackD?`${unackD} ${unackD==1?'عيب':'عيوب'} مستنية تأكيد ${esc(i.name)}`:'كل عيوبه متأكدة','الخطوة الجاية: تقييم الشهر الجديد من الزر فوق')}`;
+}
+function insUrl(id){return location.origin+'/i/'+ins(id).empId}
+function copyLink(id){const u=insUrl(id);const done=()=>toast('تم نسخ اللينك: /i/'+ins(id).empId);
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>prompt('انسخ اللينك',u));else prompt('انسخ اللينك',u)}
+function openIns(id){ui.insId=id;render();scrollTo(0,0)}
+function modal(h){$('#sheet').innerHTML=h;$('#modal').classList.add('on');$('#modal').scrollTop=0}
+function closeM(){$('#modal').classList.remove('on')}
+function addIns(){modal(`<h2>إضافة مفتش</h2>
+ <label>الاسم</label><input id="fn" placeholder="مثال: Khaled Ali">
+ <label>الرقم الوظيفي</label><input id="fe" inputmode="numeric" placeholder="1050">
+ <label>Line</label><input id="fl" placeholder="L1">
+ <div class="row" style="margin-top:24px"><button class="btn g sp" onclick="saveIns()">حفظ</button><button class="btn l" onclick="closeM()">إلغاء</button></div>`)}
+function saveIns(){const n=$('#fn').value.trim(),e=$('#fe').value.trim(),l=$('#fl').value.trim();
+ if(!n||!e||!l){toast('كمّل الاسم والرقم الوظيفي والـ Line');return}
+ if(S.inspectors.some(i=>i.empId==e)){toast('الرقم الوظيفي مستخدم قبل كده');return}
+ const id=S.nextId++;S.inspectors.push({id,name:n,empId:e,line:l,evals:[]});save();savedOK();closeM();ui.insId=id;render();toast('تمت إضافة المفتش')}
+
+/* defect form */
+let _dorig=null;
+function defForm(id){
+ const d=id==null?null:S.defects.find(x=>x.id==id);
+ const ls=linesAll();
+ const disc=d?d.discoveredLine:(ls[ls.length-1]||'L1');
+ _dorig=d?d.originLine:null;window._dwho=d?d.inspectorId:null;
+ modal(`<h2>${d?'تعديل عيب':'سجّل عيب'}</h2>
+ <label>اسم العيب</label><input id="df_name" value="${d?esc(d.name):''}" placeholder="مثال: Wire Damage">
+ <div class="two"><div><label>التاريخ</label><input id="df_date" type="date" value="${d?esc(d.date):new Date().toISOString().slice(0,10)}"></div>
+ <div><label>Unit / Serial (اختياري)</label><input id="df_unit" value="${d?esc(d.unit||''):''}" placeholder="مثال: H-4821"></div></div>
+ <label>خط الاكتشاف (اتكشف فين)</label><select id="df_disc" onchange="_dorig=null;defDisc()">${ls.map(l=>`<option value="${esc(l)}" ${l==disc?'selected':''}>${esc(l)}</option>`).join('')}</select>
+ <label>خط الأصل (كان المفروض يتكشف فين)</label><select id="df_orig" onchange="defAttr()"></select>
+ <div id="df_attr" class="hint" style="margin-top:6px"></div>
+ <div id="df_who_wrap" style="display:none"><label>العيب ده فات مين على الخط؟</label><select id="df_who"></select></div>
+ <label>ملاحظات</label><input id="df_notes" value="${d?esc(d.notes||''):''}" placeholder="اختياري">
+ <div class="row" style="margin-top:24px"><button class="btn g sp" onclick="saveDefect(${id==null?'null':id})">حفظ</button><button class="btn l" onclick="closeM()">إلغاء</button></div>`);
+ defDisc()}
+function defDisc(){const disc=$('#df_disc').value;const opts=earlierLines(disc);
+ const cur=_dorig&&(opts.includes(_dorig)||_dorig==disc)?_dorig:(prevLine(disc)||disc);
+ _dorig=cur;
+ $('#df_orig').innerHTML=(opts.length?opts:[disc]).map(l=>`<option value="${esc(l)}" ${l==cur?'selected':''}>${esc(l)}</option>`).join('');
+ defAttr()}
+function defAttr(){const o=$('#df_orig').value;const disc=$('#df_disc').value;const ps=S.inspectors.filter(i=>i.line==o);
+ const w=$('#df_who_wrap');
+ if(o!=disc&&ps.length>1){w.style.display='';$('#df_who').innerHTML=ps.map(p=>`<option value="${p.id}" ${window._dwho==p.id?'selected':''}>${esc(p.name)}</option>`).join('');
+  $('#df_attr').innerHTML=`في ${ps.length} مفتشين على خط <span class="en">${esc(o)}</span> — اختار العيب فات مين`}
+ else{w.style.display='none';const p=ps[0];$('#df_attr').innerHTML=o==disc?'العيب اتكشف على خط الأصل نفسه — لن يُحسب عيبًا فائتًا لمفتش آخر':(p?`سيُنسب كعيب فائت إلى: <b class="en">${esc(p.name)}</b> · خط <span class="en">${esc(p.line)}</span>`:'لا يوجد مفتش مسؤول عن خط الأصل — سيُحفظ بدون إسناد')}}
+function saveDefect(id){const name=$('#df_name').value.trim(),date=$('#df_date').value,disc=$('#df_disc').value,orig=$('#df_orig').value,unit=$('#df_unit').value.trim(),notes=$('#df_notes').value.trim();
+ if(!name||!date){toast('اكتب اسم العيب والتاريخ');return}
+ const ps2=S.inspectors.filter(i=>i.line==orig);const p=orig==disc?null:(ps2.length>1?ins(+$('#df_who').value):ps2[0]||null);const nid=p?p.id:null;
+ if(id==null){S.defects.push({id:S.nextDefectId++,name,date,discoveredLine:disc,originLine:orig,unit,notes,inspectorId:nid,ack:null})}
+ else{const d=S.defects.find(x=>x.id==id);const ch=d.inspectorId!==nid;
+  Object.assign(d,{name,date,discoveredLine:disc,originLine:orig,unit,notes,inspectorId:nid});
+  if(ch)d.ack=null}
+ save();savedOK();closeM();render();toast('تم حفظ العيب')}
+function ackDef(id){const d=S.defects.find(x=>x.id==id);if(!d||d.ack)return;d.ack=new Date().toISOString();d._ja=true;save();savedOK();render();toast('تم تسجيل تأكيدك للعيب');setTimeout(()=>delete d._ja,600)}
+
+/* inspector self-logging */
+function selfBtn(p){return `<button class="btn g" style="width:100%;margin-bottom:14px" onclick="selfDefForm(${p.id})">سجّل عيب فاتني</button>`}
+function selfDefForm(pid){const p=ins(pid);const ls=linesAll();const others=ls.filter(l=>l!=p.line);const opts=others.length?others:[p.line];
+ const mates=S.inspectors.filter(i=>i.line==p.line);
+ modal(`<h2>سجّل عيب فاتني</h2><div class="hint">العيب هيتسجل على خط <span class="en">${esc(p.line)}</span> وهيدخل في تقييم الشهر اللي في التاريخ.</div>
+ <label>اسم العيب</label><input id="sf_name" placeholder="مثال: Wire Damage">
+ <div class="two"><div><label>التاريخ</label><input id="sf_date" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+ <div><label>Unit / Serial (اختياري)</label><input id="sf_unit" placeholder="مثال: H-4821"></div></div>
+ <label>اتكشف فين؟</label><select id="sf_disc">${opts.map(l=>`<option value="${esc(l)}" ${l==opts[opts.length-1]?'selected':''}>${esc(l)}</option>`).join('')}</select>
+ ${mates.length>1?`<label>العيب فات مين على الخط؟</label><select id="sf_who">${mates.map(m=>`<option value="${m.id}" ${m.id==p.id?'selected':''}>${esc(m.name)}${m.id==p.id?' (أنا)':''}</option>`).join('')}</select>`:''}
+ <label>ملاحظات</label><input id="sf_notes" placeholder="اختياري">
+ <div class="row" style="margin-top:24px"><button class="btn g sp" onclick="saveSelfDef(${p.id})">حفظ</button><button class="btn l" onclick="closeM()">إلغاء</button></div>`)}
+function delSelfDef(id){if(!confirm('تحذف العيب ده؟'))return;S.defects=S.defects.filter(d=>d.id!=id);save();savedOK();render();toast('اتحذف العيب')}
+function saveSelfDef(pid){const p=ins(pid);const name=$('#sf_name').value.trim(),date=$('#sf_date').value;
+ if(!name||!date){toast('اكتب اسم العيب والتاريخ');return}
+ const w=$('#sf_who');const who=w?+w.value:p.id;
+ S.defects.push({id:S.nextDefectId++,name,date,discoveredLine:$('#sf_disc').value,originLine:p.line,unit:$('#sf_unit').value.trim(),notes:$('#sf_notes').value.trim(),inspectorId:who,ack:new Date().toISOString(),by:'inspector'});
+ save();savedOK();closeM();render();const t=ins(who);toast(who==p.id?'اتسجل العيب عليك ✓':'اتسجل العيب على '+t.name+' ✓')}
+
+/* reports */
+ui.rep={type:'ins',a:null,b:null,month:null,line:null};
+const allMonths=()=>[...new Set(S.inspectors.flatMap(i=>i.evals.map(e=>e.month)))].sort();
+const evOf=(i,m)=>i.evals.find(e=>e.month==m);
+const todayAr=()=>{const d=new Date();return d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear()};
+const sgn=d=>'\u200E'+(d>0?'+'+d:String(d));
+const dcol=d=>d>0?'#1fa463':d<0?'#d9531e':'#6b7894';
+const rl=a=>a&&a.length?'<ul>'+a.map(s=>`<li>${esc(s)}</li>`).join('')+'</ul>':'<div class="hint">لا يوجد</div>';
+const rhead=(t,sub)=>`<div class="rhd"><div><div class="rt">${t}</div><div class="hint">${sub}</div></div><div class="hint">تاريخ التقرير: ${todayAr()}</div></div>`;
+function repIns(i,m){const ev=sorted(i);const e=evOf(i,m)||ev[ev.length-1];
+ if(!e)return '<div class="card"><div class="empty"><b>لسه مفيش تقييمات للمفتش ده</b></div></div>';
+ const ix=ev.indexOf(e);const pv=ix>0?ev[ix-1]:null;const ds=missedOf(i.id,e.month);
+ return `<div class="rdoc card">${rhead('تقرير شهري',mlabel(e.month))}
+ <div class="rwho"><b class="en">${esc(i.name)}</b><span class="hint">رقم وظيفي <span class="en">${esc(i.empId)}</span> · خط <span class="en">${esc(i.line)}</span></span></div>
+ <div class="rscore">${ring(e.overall,120)}<div><div class="lbl" style="color:${col(e.overall)}">${grade(e.overall)}</div>${pv?`<div style="color:${dcol(e.overall-pv.overall)};font-weight:800">${sgn(e.overall-pv.overall)} نقطة عن ${mlabel(pv.month)}</div>`:'<div class="hint">أول تقييم</div>'}</div></div>
+ <table class="rt2"><tr><th></th><th>الشهر ده</th><th>الشهر اللي قبله</th><th>التغير</th></tr>
+ ${[['التقييم العام','overall'],['النظري','theory'],['العملي','practical']].map(([n,k])=>`<tr><td>${n}</td><td><b>${e[k]}%</b></td><td>${pv?pv[k]+'%':'-'}</td><td style="color:${pv?dcol(e[k]-pv[k]):'#6b7894'};font-weight:800">${pv?sgn(e[k]-pv[k]):'-'}</td></tr>`).join('')}
+ <tr><td>عيوب فاتته</td><td><b>${ds.length}</b></td><td>${pv?missedOf(i.id,pv.month).length:'-'}</td><td style="color:${pv?dcol(missedOf(i.id,pv.month).length-ds.length):'#6b7894'};font-weight:800">${pv?sgn(missedOf(i.id,pv.month).length-ds.length):'-'}</td></tr></table>
+ <h4>نقاط القوة</h4>${rl(e.strengths)}<h4>نقاط التحسين</h4>${rl(e.improvements)}
+ <h4>العيوب اللي فاتته (${ds.length})</h4>${ds.length?`<table class="rt2"><tr><th>العيب</th><th>التاريخ</th><th>اتكشف في</th></tr>${ds.map(d=>`<tr><td class="en">${esc(d.name)}</td><td>${fdate(d.date)}</td><td class="en">${esc(d.discoveredLine)}</td></tr>`).join('')}</table>`:'<div class="hint">مفيش عيوب في الشهر ده</div>'}
+ <h4>خطة التطوير</h4>${rl(e.plan)}
+ <h4>تطور الشهور</h4><table class="rt2"><tr><th>الشهر</th><th>عام</th><th>نظري</th><th>عملي</th></tr>${ev.map(x=>`<tr><td>${mlabel(x.month)}</td><td><b>${x.overall}%</b></td><td>${x.theory}%</td><td>${x.practical}%</td></tr>`).join('')}</table>
+ <div class="hint" style="margin-top:10px">تأكيد الاطلاع: ${e.ack?'تم · '+fmt(e.ack):'لسه'}</div></div>`}
+function repLine(l,m){const ps=S.inspectors.filter(i=>i.line==l);
+ const rows=ps.map(p=>({p,e:evOf(p,m)||null,d:missedOf(p.id,m).length})).filter(r=>r.e);
+ if(!rows.length)return '<div class="card"><div class="empty"><b>مفيش تقييمات للخط ده في الشهر ده</b></div></div>';
+ const avg=Math.round(rows.reduce((a,r)=>a+r.e.overall,0)/rows.length);
+ const weak=rows.length>1?rows.reduce((a,r)=>r.e.overall<a.e.overall?r:a):null;
+ return `<div class="rdoc card">${rhead('تقرير الخط',mlabel(m)+' · خط '+esc(l))}
+ <div class="rscore">${ring(avg,120)}<div><div class="lbl" style="color:${col(avg)}">متوسط الخط</div><div class="hint">${rows.length} مفتشين · عيوب فاتت: ${rows.reduce((a,r)=>a+r.d,0)}</div></div></div>
+ <table class="rt2"><tr><th>المفتش</th><th>عام</th><th>نظري</th><th>عملي</th><th>عيوب</th></tr>
+ ${rows.sort((a,b)=>b.e.overall-a.e.overall).map(r=>`<tr${weak&&r===weak?' class="rw"':''}><td class="en">${esc(r.p.name)}</td><td><b>${r.e.overall}%</b></td><td>${r.e.theory}%</td><td>${r.e.practical}%</td><td>${r.d}</td></tr>`).join('')}</table>
+ ${weak?`<div class="rnote">الأضعف على الخط: <b class="en">${esc(weak.p.name)}</b> (${weak.e.overall}%) · محتاج تحسين في: ${esc((weak.e.improvements||[]).slice(0,2).join('، ')||'-')}</div>`:'<div class="hint" style="margin-top:10px">فيه مفتش واحد على الخط</div>'}</div>`}
+function repCmp(a,b){if(!a||!b)return '<div class="card"><div class="empty"><b>محتاج مفتشين اتنين</b></div></div>';
+ const ms=allMonths().filter(m=>evOf(a,m)||evOf(b,m));
+ const cell=(i,m)=>{const e=evOf(i,m);return e?e.overall+'%':'-'};
+ const la=last(a),lb=last(b);
+ return `<div class="rdoc card">${rhead('مقارنة','<bdi>'+esc(a.name)+'</bdi> مع <bdi>'+esc(b.name)+'</bdi>')}
+ <table class="rt2"><tr><th>الشهر</th><th><bdi>${esc(a.name)}</bdi></th><th><bdi>${esc(b.name)}</bdi></th><th>الفرق</th></tr>
+ ${ms.map(m=>{const x=evOf(a,m),y=evOf(b,m);const d=x&&y?x.overall-y.overall:null;return `<tr><td>${mlabel(m)}</td><td><b>${cell(a,m)}</b></td><td><b>${cell(b,m)}</b></td><td style="color:${d==null?'#6b7894':dcol(d)};font-weight:800">${d==null?'-':sgn(d)}</td></tr>`}).join('')}</table>
+ ${la&&lb?`<h4>آخر تقييم</h4><table class="rt2"><tr><th></th><th><bdi>${esc(a.name)}</bdi></th><th><bdi>${esc(b.name)}</bdi></th></tr>
+ <tr><td>الخط</td><td class="en">${esc(a.line)}</td><td class="en">${esc(b.line)}</td></tr>
+ <tr><td>نظري</td><td>${la.theory}%</td><td>${lb.theory}%</td></tr><tr><td>عملي</td><td>${la.practical}%</td><td>${lb.practical}%</td></tr>
+ <tr><td>عيوب فاتته (كل الشهور)</td><td>${missedOf(a.id).length}</td><td>${missedOf(b.id).length}</td></tr></table>
+ <div class="rnote">${la.overall==lb.overall?'نفس المستوى في آخر تقييم':'الأعلى في آخر تقييم: <b class="en">'+esc((la.overall>lb.overall?a:b).name)+'</b>'}</div>`:''}</div>`}
+function reportsView(){const R=ui.rep;const P=S.inspectors;if(!P.length)return '<div class="card"><div class="empty"><b>أضف مفتشين الأول عشان التقارير تظهر</b></div></div>';
+ const ms=allMonths();const ls=[...new Set(P.map(i=>i.line))].sort((a,b)=>lineNum(a)-lineNum(b));
+ R.a=R.a&&ins(R.a)?R.a:P[0].id;R.b=R.b&&ins(R.b)&&R.b!=R.a?R.b:(P.find(x=>x.id!=R.a)||P[0]).id;R.month=R.month&&ms.includes(R.month)?R.month:ms[ms.length-1];R.line=R.line&&ls.includes(R.line)?R.line:ls[0];
+ const tab=(k,t)=>`<button class="${R.type==k?'on':''}" onclick="ui.rep.type='${k}';render()">${t}</button>`;
+ const opts=(arr,sel,f)=>arr.map(x=>`<option value="${f(x)[0]}" ${f(x)[0]==sel?'selected':''}>${f(x)[1]}</option>`).join('');
+ const pI=x=>[x.id,esc(x.name)+' · '+x.line],mo=x=>[x,mlabel(x)];
+ let sel,body;
+ if(R.type=='ins'){sel=`<select onchange="ui.rep.a=+this.value;render()">${opts(P,R.a,pI)}</select><select onchange="ui.rep.month=this.value;render()">${opts(ms,R.month,mo)}</select>`;body=repIns(ins(R.a),R.month)}
+ else if(R.type=='line'){sel=`<select onchange="ui.rep.line=this.value;render()">${opts(ls,R.line,x=>[x,'خط '+x])}</select><select onchange="ui.rep.month=this.value;render()">${opts(ms,R.month,mo)}</select>`;body=repLine(R.line,R.month)}
+ else{sel=`<select onchange="ui.rep.a=+this.value;render()">${opts(P,R.a,pI)}</select><select onchange="ui.rep.b=+this.value;render()">${opts(P,R.b,pI)}</select>`;body=repCmp(ins(R.a),ins(R.b))}
+ return `<div class="noprint"><div class="rtabs">${tab('ins','تقرير مفتش')}${tab('line','تقرير خط')}${tab('cmp','مقارنة')}</div>
+ <div class="rsel">${sel}</div>
+ <div class="btns"><button class="btn big" onclick="printRep()">${ic('clip')}تنزيل PDF / طباعة</button></div>
+ <div class="hint" style="text-align:center;margin:-4px 0 14px">في نافذة الطباعة اختار "حفظ كـ PDF"</div></div>${body}`}
+function printRep(){window.print()}
+
+/* wizard */
+let D=null;
+function newEval(){if(!S.inspectors.length){toast('أضف مفتشًا أولًا');return}startWiz(S.inspectors[0].id,'',true)}
+function editEval(id,m){startWiz(id,m,false)}
+function startWiz(id,month,pick){const i=ins(id);const ex=i.evals.find(e=>e.month==month);
+ const n=new Date(),dm=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');
+ D={id,orig:month,pick,step:1,e:ex?JSON.parse(JSON.stringify(ex)):{month:dm,overall:'',theory:'',practical:'',strengths:[],improvements:[],plan:[],ack:null}};drawWiz()}
+const TITLES=['الدرجات','نقاط القوة والتحسين','العيوب الفائتة','خطة التطوير'];
+const NEXTS=['بعدها: نقاط القوة والتحسين','بعدها: العيوب الفائتة','بعدها: خطة التطوير','دي آخر خطوة وبعدين حفظ'];
+function drawWiz(){const e=D.e,i=ins(D.id),st=D.step;let b='';
+ if(st==1)b=`${D.pick?`<label>المفتش</label><select id="w_ins">${S.inspectors.map(x=>`<option value="${x.id}" ${x.id==D.id?'selected':''}>${esc(x.name)} · خط ${esc(x.line)}</option>`).join('')}</select>`:''}
+  <label>الشهر</label><input type="month" id="w_month" value="${e.month}" ${D.orig?'disabled':''}>
+  <label>التقييم العام (من 100)</label><input id="w_overall" type="number" inputmode="numeric" min="0" max="100" value="${e.overall}">
+  <div class="two"><div><label>الامتحان النظري</label><input id="w_theory" type="number" inputmode="numeric" min="0" max="100" value="${e.theory}"></div><div><label>الامتحان العملي</label><input id="w_practical" type="number" inputmode="numeric" min="0" max="100" value="${e.practical}"></div></div>`;
+ if(st==2)b=`<label>نقاط القوة (نقطة في كل سطر)</label><textarea id="w_strengths" rows="4">${esc(e.strengths.join('\n'))}</textarea>
+  <label>نقاط التحسين (نقطة في كل سطر)</label><textarea id="w_improvements" rows="4">${esc(e.improvements.join('\n'))}</textarea>`;
+ if(st==3){const ds=missedOf(D.id,e.month);
+  b=`<div class="hint">العيوب المنسوبة للمفتش في ${mlabel(e.month)} — تُسحب تلقائيًا من سجل العيوب، ويمكنك تعديل الملاحظات.</div>
+  <div id="defs" style="margin-top:12px">${ds.length?ds.map(d=>`<div class="defrow" data-def="${d.id}"><b class="en">${esc(d.name)}</b><div class="hint">${fdate(d.date)} · اتكشف في <span class="en">${esc(d.discoveredLine)}</span> · أصله <span class="en">${esc(d.originLine)}</span></div><label>ملاحظات</label><input class="d_notes" value="${esc(d.notes||'')}" placeholder="اختياري"></div>`).join(''):'<div class="hint">لا توجد عيوب مسجلة على المفتش في هذا الشهر</div>'}</div>
+  <div class="hint" style="margin-top:10px">لتسجيل عيب جديد استخدم زر «سجّل عيب» في الصفحة الرئيسية.</div>`}
+ if(st==4)b=`<label>خطة التطوير (خطوة في كل سطر)</label><textarea id="w_plan" rows="6">${esc(e.plan.join('\n'))}</textarea>${D.orig&&e.ack?`<div class="hint" style="margin-top:12px">عند الحفظ سيُطلب من المفتش تأكيد الاطلاع من جديد.</div>`:''}`;
+ modal(`<h2>${D.orig?'تعديل تقييم':'تقييم جديد'}</h2>${D.pick?'':'<div style="font-weight:800;font-size:20px;margin:-4px 0 10px;color:var(--blue)"><span class="en">'+esc(i.name)+'</span> · خط <span class="en">'+esc(i.line)+'</span></div>'}
+  <div class="steps">${[1,2,3,4].map(k=>`<i class="${k<=st?'on':''}"></i>`).join('')}</div><div class="wstep-label">خطوة ${st} من 4 · ${TITLES[st-1]} · ${NEXTS[st-1]}</div><div class="wstep">${b}</div>
+  <div class="row" style="margin-top:26px">${st>1?`<button class="btn l" onclick="wizGo(-1)">رجوع</button>`:`<button class="btn l" onclick="closeM()">إلغاء</button>`}<div class="sp"></div>${st<4?`<button class="btn" onclick="wizGo(1)">التالي</button>`:`<button class="btn g" onclick="wizSave()">${ic('check')}حفظ</button>`}</div>`)}
+function wizCollect(){const g=id=>{const x=$(id);return x?x.value:null},e=D.e,L=id=>g(id).split('\n').map(s=>s.trim()).filter(Boolean);
+ if(D.step==1){if(D.pick)D.id=+g('#w_ins');if(!D.orig)e.month=g('#w_month');e.overall=g('#w_overall');e.theory=g('#w_theory');e.practical=g('#w_practical')}
+ if(D.step==2){e.strengths=L('#w_strengths');e.improvements=L('#w_improvements')}
+ if(D.step==3)document.querySelectorAll('#defs .defrow').forEach(r=>{const d=S.defects.find(x=>x.id==r.dataset.def);if(d)d.notes=r.querySelector('.d_notes').value.trim()});
+ if(D.step==4)e.plan=L('#w_plan')}
+function wizGo(d){wizCollect();const e=D.e;
+ if(d>0&&D.step==1){const ok=v=>v!==''&&+v>=0&&+v<=100;
+  if(!e.month){toast('اختار الشهر');return}
+  if(![e.overall,e.theory,e.practical].every(ok)){toast('الدرجات من 0 إلى 100');return}
+  if(!D.orig&&ins(D.id).evals.some(x=>x.month==e.month)){toast('فيه تقييم لنفس الشهر، افتحه من صفحة المفتش للتعديل');return}}
+ D.step+=d;drawWiz()}
+function wizSave(){wizCollect();const e=D.e,i=ins(D.id);
+ e.overall=+e.overall;e.theory=+e.theory;e.practical=+e.practical;delete e.missed;
+ if(D.orig){const k=i.evals.findIndex(x=>x.month==D.orig);e.ack=null;i.evals[k]=e}else i.evals.push(e);
+ save();savedOK();closeM();ui.insId=i.id;render();toast('تم حفظ التقييم')}
+
+/* inspector view */
+function inspectorView(){
+ const gbtn=`<div style="text-align:center;margin-bottom:16px"><button class="btn ghost" onclick="openGuide('inspector')">إزاي تستخدم التطبيق؟</button></div>`;
+ if(PERSONAL){const p=S.inspectors.find(x=>x.empId==PERSONAL_ID);if(!p)return '<div class="card" style="text-align:center">الرابط غير صحيح. تواصل مع المدرب.</div>';return selfBtn(p)+profile(p,null)+gbtn}
+ const i=ins(ui.viewIns)||S.inspectors[0];if(!i)return '<div class="card">لا يوجد مفتشين</div>';
+ return gbtn+`<div class="card"><div class="hint" style="margin-bottom:8px">دي معاينة لصفحة مفتش، اختار اسمه:</div><select id="vSel">${S.inspectors.map(x=>`<option value="${x.id}" ${x.id==i.id?'selected':''}>${esc(x.name)} · خط ${esc(x.line)}</option>`).join('')}</select></div>${selfBtn(i)}${profile(i,ui.month)}`;
+}
+function render(){
+ document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.r==ui.role));
+ $('#app').innerHTML=ui.guide?guideView(ui.guide):(ui.role=='trainer'?trainerView():ui.role=='reports'?reportsView():inspectorView());
+ const app=$('#app');app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');
+ animateRings();
+ const ms=$('#mSel');if(ms)ms.onchange=()=>{ui.month=ms.value;render()};
+ const vs=$('#vSel');if(vs)vs.onchange=()=>{ui.viewIns=+vs.value;ui.month=null;render()};
+ const ab=$('#ackBtn');if(ab)ab.onclick=()=>{const i=PERSONAL?S.inspectors.find(x=>x.empId==PERSONAL_ID):ins(ui.viewIns);const e=i.evals.find(x=>x.month==ab.dataset.m);e.ack=new Date().toISOString();e._ja=true;save();savedOK();render();toast('تم تسجيل تأكيد الاطلاع');setTimeout(()=>delete e._ja,600)};
+}
+document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{ui.role=b.dataset.r;ui.month=null;ui.insId=null;ui.guide=null;render();scrollTo(0,0)});
+$('#reset').onclick=e=>{e.preventDefault();if(confirm('إعادة البيانات التجريبية للوضع الأصلي؟')){S=seed();save();ui.insId=null;ui.month=null;render()}};
+$('#modal').onclick=e=>{if(e.target.id=='modal')closeM()};
+if(PERSONAL){ui.role='inspector';$('#sw').style.display='none';document.querySelector('footer').style.display='none'}
+const H=location.hash.slice(1);if(H=='inspector')ui.role='inspector';if(/^ins\d+$/.test(H))ui.insId=+H.slice(3);
+render();
+iabBanner();
+if(H=='reports'||H=='repline'||H=='repcmp'){ui.role='reports';ui.rep.type=H=='repline'?'line':H=='repcmp'?'cmp':'ins';render()}if(H=='self'){ui.role='inspector';render();selfDefForm(1)}if(H=='guide'){openGuide('trainer')}if(H=='iguide'){openGuide('inspector')}
+if(H=='wiz1'){newEval()}if(H=='wiz3'){editEval(1,'2026-11');D.step=3;drawWiz()}if(H=='defect'){defForm(null)}
+</script>
+</body></html>
